@@ -48,6 +48,18 @@
 </div>
 </section>
 <section id="details">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="sketch-ink" color-interpolation-filters="sRGB">
+      <!-- Convert the paper to transparency and retain the density of the ink. -->
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.12
+        0 0 0 0 0.11
+        0 0 0 0 0.09
+        -0.27 -0.90 -0.09 1.12 0"/>
+    </filter>
+  </defs>
+</svg>
 <p class="label">Saturday, October 2, 2027</p>
 <h2>The <i>celebration</i></h2>
 <div class="venues">
@@ -157,12 +169,75 @@
 <section id="rsvp" class="invitation-notice">
   <p class="label">RSVP</p>
   <h2>You’re <i>Invited</i></h2>
+  <div class="countdown" role="timer" aria-label="Time until our ceremony" hidden>
+    <span><b>00</b>Months</span>
+    <span><b>00</b>Days</span>
+    <span><b>00</b>Hours</span>
+    <span><b>00</b>Minutes</span>
+    <span><b>00</b>Seconds</span>
+  </div>
   <p>We look forward to celebrating with you!</p>
   <p>We’ll send formal invitations closer to our wedding day. Online RSVPs will open as soon as invitations go out.</p>
   <p><i>With love, Norma &amp; Danny</i></p>
 </section>
 </main>
 <footer><a href="#home">Norma <i>&amp;</i> Danny</a><span class="label">10 · 02 · 2027</span></footer>
+<script>
+// October 2 falls during Pacific daylight time (UTC−7).
+const ceremony = new Date('2027-10-02T14:30:00-07:00');
+const countdown = document.querySelector('.countdown');
+if (countdown) {
+  const fields = countdown.querySelectorAll('b');
+  let tick;
+  const pacificClock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'
+  });
+
+  // Use UTC arithmetic on Los Angeles clock readings so a calendar day
+  // stays a day even when the Pacific offset changes between now and October.
+  function pacificCalendarTime(instant) {
+    const parts = Object.fromEntries(pacificClock.formatToParts(instant)
+      .map(part => [part.type, part.value]));
+    return new Date(Date.UTC(parts.year, parts.month - 1, parts.day,
+      parts.hour, parts.minute, parts.second));
+  }
+  const weddingTime = pacificCalendarTime(ceremony);
+
+  function updateCountdown() {
+    clearTimeout(tick);
+    const now = pacificCalendarTime(new Date());
+    let months = Math.max(0, (weddingTime.getUTCFullYear() - now.getUTCFullYear()) * 12
+      + weddingTime.getUTCMonth() - now.getUTCMonth());
+    const boundary = new Date(weddingTime);
+    boundary.setUTCMonth(weddingTime.getUTCMonth() - months);
+    if (months > 0 && boundary < now) {
+      months--;
+      boundary.setUTCMonth(boundary.getUTCMonth() + 1);
+    }
+    const seconds = Math.max(0, Math.ceil((boundary - now) / 1000));
+    const values = [
+      months,
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60
+    ];
+    fields.forEach((field, index) => {
+      const digits = String(values[index]).padStart(2, '0');
+      if (field.textContent !== digits) field.textContent = digits;
+    });
+    countdown.hidden = false;
+    if (now < weddingTime) {
+      tick = setTimeout(updateCountdown, 1000 - Date.now() % 1000);
+    }
+  }
+
+  updateCountdown();
+  document.addEventListener('visibilitychange', updateCountdown);
+}
+</script>
 <script>
 const gallery = document.querySelector('.gallery');
 const track = gallery.querySelector('.gallery-track');
