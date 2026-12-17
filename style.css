@@ -55,6 +55,16 @@ section{padding:clamp(72px,8vw,150px) 7vw;text-align:center}
 .portraits img+img{position:absolute;bottom:0;right:0;width:42%;border:7px solid var(--paper);filter:grayscale(1)}
 #details,#rsvp{background:#ebe8df}
 .venues{display:grid;grid-template-columns:1fr 1fr;max-width:1120px;margin:55px auto}
+.venues article > .label{margin:28px 0 0}
+.venue-sketch{
+  width:min(85%,330px);
+  aspect-ratio:887/810;
+  margin:6px auto 0;
+  background:url("images/venue-sketches.png") left top / 200% auto no-repeat;
+  filter:grayscale(1) brightness(1.15);
+  mix-blend-mode:multiply;
+}
+.venue-sketch--serra{background-position:right top}
 article+article{border-left:1px solid var(--line)}
 .map{display:inline-block;border-bottom:1px solid}
 #schedule,footer{background:#1c1c19;color:var(--paper)}
