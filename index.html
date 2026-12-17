@@ -247,6 +247,11 @@ repeat.setAttribute('aria-hidden', 'true');
 track.after(repeat);
 gallery.classList.add('looping');
 
+document.querySelectorAll('.cover img, .portraits img, .gallery img').forEach(photo => {
+  photo.draggable = false;
+  photo.addEventListener('contextmenu', event => event.preventDefault());
+});
+
 const menu = document.querySelector('nav button');
 const nav = document.querySelector('nav');
 const desktop = matchMedia('(min-width: 761px)');
