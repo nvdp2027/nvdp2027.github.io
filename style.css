@@ -77,6 +77,42 @@ ol li:last-child:before{width:50%}
 ol .label{display:block;line-height:20px}
 ol .label:after{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--paper);margin:20px auto 25px}
 ol h3{margin-bottom:8px}
+#schedule li h3{font-style:italic;color:#fff}
+@property --sweep{
+  syntax:"<percentage>";
+  inherits:true;
+  initial-value:0%;
+}
+@supports (background-clip:text){
+  #schedule ol{
+    --direction:100deg;
+    animation:timeline-shimmer 6s linear infinite alternate;
+  }
+  /* Each title shows one quarter of the same moving gradient. */
+  #schedule li:nth-child(1){--offset:0%}
+  #schedule li:nth-child(2){--offset:100%}
+  #schedule li:nth-child(3){--offset:200%}
+  #schedule li:nth-child(4){--offset:300%}
+  #schedule li h3{
+    --shine:calc(var(--sweep) - var(--offset));
+    background-image:linear-gradient(var(--direction),
+      #adb1ba calc(var(--shine) - 72%),
+      #d7dbe2 calc(var(--shine) - 36%),
+      #fff calc(var(--shine) - 10%),
+      #fff calc(var(--shine) + 10%),
+      #d7dbe2 calc(var(--shine) + 36%),
+      #adb1ba calc(var(--shine) + 72%));
+    background-clip:text;
+    color:transparent;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  #schedule ol{animation-duration:9s}
+}
+@keyframes timeline-shimmer{
+  from{--sweep:0%}
+  to{--sweep:400%}
+}
 .gallery{position:relative;display:flex;overflow-x:auto;background:#1c1c19}
 .gallery-track{display:flex;flex:0 0 200%;min-width:0}
 .gallery img{width:12.5%;flex:none;aspect-ratio:4/5;filter:grayscale(1) sepia(.09)}
@@ -146,6 +182,7 @@ ol li:before,ol li:first-child:before{left:4px;top:10px;height:100%;width:1px}
 ol li:last-child:before{display:none}
 ol .label:after{position:absolute;left:0;top:6px;margin:0}
 ol h3{margin:6px 0}
+#schedule ol{--direction:180deg}
 .gallery-track{flex-basis:400%}
 footer{flex-direction:column;gap:18px}
 }
