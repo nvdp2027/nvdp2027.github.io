@@ -51,6 +51,7 @@ section{padding:clamp(72px,8vw,150px) 7vw;text-align:center}
 }
 .split{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:10%;max-width:1550px;margin:auto;text-align:left}
 .portraits{position:relative;padding:0 16% 12% 0}
+.portraits img:first-child{border-radius:50% 50% 0 0 / 33% 33% 0 0}
 .portraits img+img{position:absolute;bottom:0;right:0;width:42%;border:7px solid var(--paper);filter:grayscale(1)}
 #details,#rsvp{background:#ebe8df}
 .venues{display:grid;grid-template-columns:1fr 1fr;max-width:1120px;margin:55px auto}
@@ -125,6 +126,7 @@ h1 i{display:inline;font-size:.54em}
 .location{margin-top:6px}
 .split{display:flex;flex-direction:column;gap:36px}
 .portraits{width:92%}
+.portraits img:first-child{border-radius:50% 50% 0 0 / 33% 33% 0 0}
 .venues{grid-template-columns:1fr;margin:32px auto}
 article+article{border:0;border-top:1px solid var(--line);padding-top:26px;margin-top:36px}
 ol{display:block;text-align:left;width:fit-content;margin:42px auto 0}
