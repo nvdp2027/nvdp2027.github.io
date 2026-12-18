@@ -37,6 +37,14 @@ button{display:none}
 .cover{height:clamp(500px,100svh - 84px,65vw);position:relative;display:grid;align-items:center;justify-items:end;color:var(--paper);background:#40382e}
 .cover img,.cover:after{position:absolute;inset:0;height:100%}
 .cover img{object-position:50% 71%}
+@media (any-pointer:coarse){
+  .cover img, .portraits img, .gallery img, .venue-sketch{
+    -webkit-touch-callout:none;
+    -webkit-user-select:none;
+    user-select:none;
+    pointer-events:none;
+  }
+}
 .cover:after{content:"";background:linear-gradient(90deg,#19130c0a,#19130cb9)}
 .invitation{position:relative;z-index:1;width:48%;text-align:center;text-shadow:0 2px 16px #21180f55}
 .invitation .label{letter-spacing:.24em;font-size:clamp(.7rem,1vw,1rem);margin:0}
