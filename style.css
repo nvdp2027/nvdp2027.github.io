@@ -231,3 +231,26 @@ h1{font-size:min(5.2vw,9dvh)}
   nav #links,nav.open #links,nav #links a,nav.open #links a,
   button span:before,button span:after{transition:none}
 }
+/* Keep the couple at natural proportions and extend only the scenery beyond the column. */
+.hero-scenery{display:none}
+@media (min-width:761px), (orientation:landscape){
+  .cover{overflow:hidden}
+  .cover img{
+    width:80%;
+    object-position:50% 42%;
+  }
+  .cover .hero-scenery{
+    display:block;
+    clip-path:inset(0 0 0 68.75%);
+    transform-origin:68.75% center;
+    transform:scaleX(1.8);
+  }
+}
+@media (max-width:760px) and (orientation:portrait){
+  .cover img{
+    height:min(100%,162vw);
+    top:auto;
+    mask-image:linear-gradient(to bottom,transparent,black 16%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,black 16%);
+  }
+}
