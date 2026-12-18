@@ -161,7 +161,7 @@ details[open] summary:after{content:"−"}
   color:#867b69;
 }
 #rsvp.invitation-notice p+p{margin-top:1rem}
-#rsvp.invitation-notice p:last-child{margin-top:2rem;font:1.4rem/1.5 var(--display)}
+.footer-signoff{display:none}
 #rsvp .button{margin-top:30px;background:var(--ink);color:white;padding:18px 40px}
 #rsvp .button:hover{background:#50493e}
 footer{padding:36px 7vw}
@@ -215,6 +215,7 @@ ol h3{margin:6px 0}
 #schedule ol{--direction:180deg}
 .gallery-track{flex-basis:450%}
 footer{flex-direction:column;gap:18px}
+.footer-signoff{display:block;margin-bottom:-12px;font:italic 1.4rem/1.5 var(--display)}
 }
 @media(max-width:760px) and (orientation:landscape){
 .cover{grid-template-rows:1fr}
